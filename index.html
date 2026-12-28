@@ -21,10 +21,10 @@ section{padding:18px 0 44px}.section-head{display:flex;justify-content:space-bet
 <main><div class="wrap hero"><div><div class="eyebrow"><span class="dot"></span> Твоя вселенная аниме</div><h1>Истории,<br>которые <em>остаются.</em></h1><p>Открывай новые миры, находи любимые жанры и выбирай аниме для следующего незабываемого вечера.</p><a class="cta" href="#popular">Исследовать каталог <span>↗</span></a></div><div class="art" aria-hidden="true"><div class="orb"></div><div class="poster-art"></div><div class="poster-art two"></div><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span></div></div>
 <section class="wrap" id="popular"><div class="section-head"><div><h2>Сейчас на волне</h2><p>Аниме, которые выбирают зрители</p></div><a class="more" href="#discover">Весь каталог →</a></div><div class="grid" id="popularGrid"><div class="loading">Загружаем популярные тайтлы… ✦</div></div></section>
 <section class="wrap" id="discover"><div class="section-head"><div><h2>Найди свою историю</h2><p>Поиск по большой базе аниме</p></div></div><form class="search" id="searchForm"><input id="query" type="search" placeholder="Например, Naruto, One Piece, романтика…" aria-label="Название аниме"><button>Найти</button></form><div class="filters" aria-label="Формат"><button type="button" class="filter active" data-type="all">Все форматы</button><button type="button" class="filter" data-type="tv">Сериалы</button><button type="button" class="filter" data-type="movie">Фильмы</button><button type="button" class="filter" data-type="ova">OVA</button></div><div class="filters genres" aria-label="Жанры"><button type="button" class="filter genre active" data-genre="">Любой жанр</button><button type="button" class="filter genre" data-genre="1">Экшен</button><button type="button" class="filter genre" data-genre="2">Приключения</button><button type="button" class="filter genre" data-genre="4">Комедия</button><button type="button" class="filter genre" data-genre="8">Драма</button><button type="button" class="filter genre" data-genre="10">Фэнтези</button><button type="button" class="filter genre" data-genre="22">Романтика</button></div><div class="grid" id="resultsGrid"><div class="loading">Введи название аниме, чтобы начать поиск ✨</div></div></section>
-<section class="wrap" id="about"><div class="banner"><div><h3>Каждый день — новое приключение</h3><p>AniVerse использует открытую базу Jikan API. Сделано с любовью к аниме.</p></div><a class="cta" href="#discover">Выбрать аниме ↗</a></div></section></main>
-<footer class="wrap"><span>© 2025 AniVerse · Фан-проект для поклонников аниме</span><span>Made with ✦ and a little bit of magic</span></footer>
+<section class="wrap" id="about"><div class="banner"><div><h3>Каждый день — новое приключение</h3><p>AniVerse использует открытую базу Tenrai API. Сделано с любовью к аниме.</p></div><a class="cta" href="#discover">Выбрать аниме ↗</a></div></section></main>
+<footer class="wrap"><span>© 2026 AniVerse · Фан-проект для поклонников аниме</span><span>Made with ✦ and a little bit of magic</span></footer>
 <script>
-const API='https://api.jikan.moe/v4';
+const API='https://api.tenrai.org/v1';
 const popularGrid=document.getElementById('popularGrid');
 const resultsGrid=document.getElementById('resultsGrid');
 const searchForm=document.getElementById('searchForm');
@@ -49,7 +49,7 @@ async function requestJson(url){
 }
 async function loadPopular(){
  try{const data=await requestJson(API+'/top/anime?limit=10');popularGrid.innerHTML=cards(data.data);}
- catch{popularGrid.innerHTML='<div class="empty">Не удалось загрузить популярные аниме. Проверь интернет и обнови страницу.</div>';}
+ catch(error){popularGrid.innerHTML='<div class="empty">Не удалось загрузить популярные аниме: '+esc(error?.message||'ошибка соединения')+'. Попробуй обновить страницу.</div>';}
 }
 async function search(){
  const query=document.getElementById('query').value.trim();
@@ -66,7 +66,7 @@ async function search(){
   const data=await requestJson(API+'/anime?'+params.toString());
   if(current===requestNumber)resultsGrid.innerHTML=cards(data.data);
  }catch(error){
-  if(current===requestNumber)resultsGrid.innerHTML='<div class="empty">Не удалось выполнить поиск. Возможно, каталог временно ограничил запросы. Подожди немного и попробуй снова.</div>';
+  if(current===requestNumber)resultsGrid.innerHTML='<div class="empty">Ошибка поиска: '+esc(error?.message||'не удалось связаться с каталогом')+'. Попробуй ещё раз позже.</div>';
  }finally{
   if(current===requestNumber){searchButton.disabled=false;searchButton.textContent='Найти';}
  }
