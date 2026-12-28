@@ -118,6 +118,16 @@ function handleRoute(){
  if(match){openAnimeDetail(match[1]);}
  else{document.body.classList.remove('detail-view');document.getElementById('animeDetail').hidden=true;}
 }
+document.addEventListener('click',event=>{
+ const card=event.target.closest('a.anime');
+ if(!card)return;
+ const match=card.getAttribute('href')?.match(/^#anime\/(\d+)$/);
+ if(!match)return;
+ event.preventDefault();
+ const target='#anime/'+match[1];
+ if(location.hash===target)handleRoute();
+ else location.hash=target;
+});
 window.addEventListener('hashchange',handleRoute);
 
 handleRoute();
